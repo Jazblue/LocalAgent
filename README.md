@@ -1,12 +1,14 @@
 # LocalAgent – Personal Local AI Assistant
 
-A locally hosted AI assistant built with Python, Qwen 3.5 4B, LM Studio, Telegram, Bionic (used during development) and the Model Context Protocol (MCP).
+A locally hosted AI assistant built with Python, Qwen 3.5 4B, LM Studio, Telegram and the Model Context Protocol (MCP). Bionic was also used during development.
 
-LocalAgent explores how a lightweight language model can interact with external tools, perform research and automate tasks through a conversational interface.
+LocalAgent explores how a lightweight language model can interact with external tools, conduct research and automate tasks through a conversational interface.
 
-I built LocalAgent to explore how a locally hosted AI model can do more than generate chat responses. Using Python, LM Studio and Qwen 3.5 4B, I connected an assistant workflow to a custom MCP server that I designed and built with FastMCP. The server exposes eleven Python tools that the assistant can call when a task needs an action or information.
+I built LocalAgent to explore how a locally hosted AI model can do more than generate chat responses. Using Python, LM Studio and Qwen 3.5 4B, I developed an assistant workflow connected to a custom MCP server that I designed and built using FastMCP. The server exposes eleven Python tools that the assistant can call to retrieve information and carry out tasks.
 
-The project gave me practical experience defining tools, handling inputs and returned results, connecting an MCP client to a server, and integrating separate components including a local model API and a Telegram interface. The tools cover calculations, fictional employee and holiday-balance data, PC information, project files, web research and browser interaction.
+Through this project, I gained practical experience defining tools, validating inputs, handling returned results, connecting an MCP client to a server, and integrating components including a local model API and a Telegram interface.
+
+The tools cover calculations, fictional employee and holiday-balance data, PC information, project files, web research and browser interaction.
 
 **The part I’m most proud of is building the MCP server myself** rather than relying entirely on a ready-made integration. It helped me understand how an AI application can connect to functions and data through a structured tool interface. I also worked through real integration and performance issues, documented the limitations I observed, and learned why validation, error handling and repeatable testing matter.
 
