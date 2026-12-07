@@ -1,0 +1,22 @@
+{
+    "employees": [
+        {
+            "name": "Olivia Parker",
+            "department": "HR",
+            "annual_leave": 25,
+            "days_taken": 8
+        },
+        {
+            "name": "James Wilson",
+            "department": "Engineering",
+            "annual_leave": 25,
+            "days_taken": 5
+        },
+        {
+            "name": "Sarah Jones",
+            "department": "Finance",
+            "annual_leave": 25,
+            "days_taken": 0
+        }
+    ]
+}

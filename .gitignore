@@ -1,0 +1,14 @@
+credentials.json
+token.json
+__pycache__/
+*.pyc
+.env
+.env.*
+localagent.txt
+server_backup.py
+telegram_bot_backup.py
+instructions.txt
+gmail_test.py
+browser_test.py
+test_tool_call.py
+test_mcp_connection.py
