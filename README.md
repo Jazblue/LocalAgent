@@ -78,6 +78,22 @@ LocalAgent/
 └── README.md
 ```
 
+## Performance and Hardware Considerations
+
+LocalAgent runs the language model locally, so response speed depends heavily on the computer running it. Your experience may be very different depending on the CPU, GPU, available RAM, memory bandwidth and other applications running at the same time.
+
+During development on the author's PC, loading the Qwen 3.5 4B model took approximately **20 minutes**. Once loaded, some prompts took around **3–7 minutes** to complete. These are real timings from the development machine, not guaranteed timings for every computer. A more powerful system may be considerably faster, while a lower-powered system may take longer.
+
+**Before trying LocalAgent, please be aware:**
+
+- The first model load can take a while. Allow time for it to finish before assuming the application has stopped responding.
+- Tool-using requests can take longer than ordinary chat because the model may need to reason, call one or more tools and process their results.
+- Keep an eye on CPU, GPU and memory usage while the model is loading and responding. Closing other demanding applications may help if your PC is short on resources.
+- Start with a simple, short prompt while checking how your own hardware performs.
+- Be patient: local inference avoids relying on a hosted model service, but it does not guarantee fast responses.
+
+The project is an experiment in making local AI and tool calling work on everyday hardware. The slower response times encountered during development are part of the practical limitations being explored.
+
 ## Learning Outcomes
 
 This project has provided practical experience in:
