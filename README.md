@@ -4,8 +4,6 @@ A locally hosted AI assistant built with Python, Qwen 3.5 4B, LM Studio, Telegra
 
 LocalAgent explores how a lightweight language model can interact with external tools, perform research and automate tasks through a conversational interface.
 
-## How I’d Present This to Employers
-
 I built LocalAgent to explore how a locally hosted AI model can do more than generate chat responses. Using Python, LM Studio and Qwen 3.5 4B, I connected an assistant workflow to a custom MCP server that I designed and built with FastMCP. The server exposes eleven Python tools that the assistant can call when a task needs an action or information.
 
 The project gave me practical experience defining tools, handling inputs and returned results, connecting an MCP client to a server, and integrating separate components including a local model API and a Telegram interface. The tools cover calculations, fictional employee and holiday-balance data, PC information, project files, web research and browser interaction.
