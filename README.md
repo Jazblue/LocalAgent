@@ -22,6 +22,12 @@ LocalAgent connects a locally hosted AI model to a Telegram bot and a collection
 
 The project demonstrates practical experience with local AI models, Python development, tool calling, MCP integration and browser automation.
 
+## Why the Model Context Protocol Matters
+
+The Model Context Protocol (MCP) provides a structured way for an AI application to communicate with external tools and data sources. Instead of building every capability directly into the language model, an application can connect to an MCP server, discover the tools it makes available, send the required inputs and receive results.
+
+Building my own MCP server helped me understand this interaction in practice: how tools are exposed, how the client and server communicate, and how returned results become part of the assistant's response. It also showed me how an assistant can be extended with new capabilities without changing the underlying model.
+
 ## Main Components
 
 1. **User** – sends a request through Telegram.
@@ -156,6 +162,23 @@ During development on the author's PC, loading the Qwen 3.5 4B model took approx
 - Be patient: local inference avoids relying on a hosted model service, but it does not guarantee fast responses.
 
 The project is an experiment in making local AI and tool calling work on everyday hardware. The slower response times encountered during development are part of the practical limitations being explored.
+
+## Troubleshooting and Lessons Learned
+
+A significant part of the development involved getting the separate components to work reliably together. Some of the practical challenges and lessons included:
+
+- **Model performance:** A locally hosted model can be much slower than a hosted service, particularly when loading the model or handling multi-step tool requests.
+- **Tool inputs and results:** Tool definitions, input validation and clear return values matter. The assistant needs results in a predictable format to continue its workflow.
+- **Integration and timeouts:** Troubleshooting meant checking the Python orchestration, local model API, MCP client/server connection and Telegram interface rather than assuming one component was responsible.
+- **Smaller-model limitations:** A lightweight model can be useful for local experimentation, but tool selection and multi-step reasoning are not always consistent. Testing and clear tool descriptions are important.
+
+These issues helped me learn to isolate problems across components, inspect inputs and outputs, and treat performance and reliability as part of the overall design.
+
+## How This Connects to AWS and AgentCore
+
+LocalAgent gave me practical experience with concepts that are also relevant to managed agent services in AWS: connecting an AI workflow to tools, defining clear tool interfaces, passing validated inputs, and handling tool results.
+
+This provides a useful foundation for exploring **Amazon Bedrock AgentCore**, particularly its Gateway capabilities for connecting agents to tools and services through structured interfaces. LocalAgent is a separate, locally hosted learning project; it does not currently run on AWS or use AgentCore. The connection is the experience and concepts I can build on as I continue developing my AWS skills.
 
 ## Learning Outcomes
 
