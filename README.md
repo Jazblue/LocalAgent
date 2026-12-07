@@ -207,3 +207,133 @@ LocalAgent is an experimental personal AI project published as a learning and po
 
 **Developer:** Jase  
 **Project:** LocalAgent
+
+---
+
+## Setup and Installation Guide
+
+This guide explains how to prepare a Windows PC to run the published LocalAgent project. The instructions use PowerShell and assume you have downloaded or cloned this repository.
+
+### 1. Install the prerequisites
+
+You will need:
+
+- **Python 3.11 or later** – used to run the Telegram bot, MCP client and custom MCP server. A recent Python version is recommended.
+- **LM Studio** – runs the language model locally and provides the OpenAI-compatible API used by LocalAgent.
+- **A compatible Qwen 3.5 4B model file** – download the Qwen 3.5 4B model from the LM Studio model catalogue or another trusted model source supported by LM Studio. Choose a quantisation that your computer can comfortably run.
+- **Telegram** – install the Telegram app on your phone or computer so you can talk to your bot.
+- **Git (optional)** – useful for cloning the repository and keeping your local copy up to date.
+
+Bionic was used during development, but it is not required to run the published Python application.
+
+### 2. Download and configure LM Studio
+
+1. Download and install LM Studio from [lmstudio.ai](https://lmstudio.ai/).
+2. Open LM Studio and go to its model search/discovery area.
+3. Search for a **Qwen 3.5 4B** model and download a suitable quantised version. The best quantisation depends on your available RAM and GPU memory; a smaller quantisation may be easier to run on modest hardware.
+4. Open the model in LM Studio and load it. The first load can take some time.
+5. Open the **Local Server** area in LM Studio.
+6. Start the local server using port **1234**. LocalAgent is configured to send chat-completion requests to:
+
+   `http://localhost:1234/v1/chat/completions`
+
+7. Keep LM Studio open and the model loaded while using LocalAgent.
+
+**Check the model identifier:** the Telegram application currently sends the model name `qwen3.5-4b` in its API request. If LM Studio shows a different model identifier for the model you loaded, update the `MODEL` value near the top of `telegram_bot.py` so it matches the identifier exposed by your LM Studio server. The server URL is defined by `LM_STUDIO_URL` in the same file; change it only if you deliberately use a different host or port.
+
+### 3. Download the LocalAgent project
+
+Clone the repository:
+
+```powershell
+git clone https://github.com/Jazblue/LocalAgent.git
+cd LocalAgent
+```
+
+If you have already downloaded the repository as a ZIP file, extract it and open PowerShell in the extracted `LocalAgent` folder instead.
+
+The main files are:
+
+- `telegram_bot.py` – Telegram interface and assistant workflow.
+- `server.py` – custom FastMCP server and the eleven Python tools.
+- `employees.json` – fictional demonstration employee data.
+
+### 4. Create a Python environment and install dependencies
+
+From the project folder, create and activate a virtual environment:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+```
+
+If PowerShell blocks activation, you can either use Command Prompt and run `.venv\Scripts\activate.bat`, or follow Microsoft's guidance for your PowerShell execution policy. Do not change system-wide security settings just to activate this environment.
+
+Install the packages used by the published source files:
+
+```powershell
+pip install fastmcp psutil ddgs requests beautifulsoup4 playwright python-telegram-bot
+```
+
+Install the Chromium browser required by the Playwright browser tool:
+
+```powershell
+playwright install chromium
+```
+
+The dependencies provide:
+
+- **FastMCP** – defines and runs the custom MCP server; it also provides the MCP client/server SDK used by the project.
+- **psutil** – reads local CPU, memory and disk information.
+- **ddgs** – performs web searches.
+- **requests** and **beautifulsoup4** – retrieve and extract webpage text.
+- **Playwright** – automates a Chromium browser.
+- **python-telegram-bot** – connects the assistant to Telegram.
+
+The project currently does not include a pinned dependency lock file, so these commands install current compatible package releases. For a reproducible environment, record the working versions after installation with `pip freeze > requirements.txt`.
+
+### 5. Create and configure your Telegram bot
+
+1. Open Telegram and search for the verified **@BotFather** account.
+2. Send `/newbot` and follow its instructions to choose a display name and a unique username.
+3. BotFather will provide a bot token. Treat this token like a password: anyone who obtains it may be able to control your bot.
+4. In the same PowerShell window where you will run LocalAgent, set the token as an environment variable:
+
+   ```powershell
+   $env:TELEGRAM_BOT_TOKEN = "PASTE_YOUR_BOT_TOKEN_HERE"
+   ```
+
+   Replace the example text with your own token. This sets it for the current PowerShell session only. If you open a new terminal, set it again.
+
+5. Do not paste your token into source code, commit it to Git, or publish it in screenshots. If a token is exposed, revoke it through BotFather and generate a replacement.
+
+### 6. Start LocalAgent
+
+Check that:
+
+- LM Studio is open.
+- The Qwen 3.5 4B model is loaded.
+- The LM Studio local server is running on port 1234.
+- Your virtual environment is active.
+- `TELEGRAM_BOT_TOKEN` is set in the current PowerShell window.
+
+From the repository folder, start the Telegram bot:
+
+```powershell
+python telegram_bot.py
+```
+
+The bot process starts the MCP server as a local child process using Python's standard input/output transport, so you do not need to launch `server.py` separately. Keep the terminal open while the bot is running. Open your Telegram bot, press **Start**, and send a simple message to test the connection before trying a request that needs tools.
+
+### 7. Basic troubleshooting
+
+- **The bot says the token is missing:** set `$env:TELEGRAM_BOT_TOKEN` again in the same PowerShell window and restart the script.
+- **The model API cannot be reached:** check that LM Studio's local server is running, the model is loaded, and the URL and port in `telegram_bot.py` match the server settings.
+- **The model returns a model-not-found error:** compare the model identifier in LM Studio with the `MODEL` value in `telegram_bot.py`.
+- **Browser automation fails:** run `playwright install chromium` again from the activated virtual environment.
+- **A package import fails:** check that the virtual environment is active, then rerun the dependency installation command.
+- **Responses are slow:** local inference speed depends on your CPU, GPU, RAM, model quantisation and other applications running on the computer. Tool calls can take longer than a normal chat response.
+
+These steps describe a local development setup, not a hosted service. Keep the application and model running on the computer that hosts them. Review the security and project-limitations section before exposing the bot or its tools to other people.
+
