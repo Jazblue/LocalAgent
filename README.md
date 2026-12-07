@@ -10,7 +10,7 @@ LocalAgent connects a locally hosted AI model to a Telegram bot and a collection
 
 The project demonstrates practical experience with local AI models, Python development, tool calling, MCP integration and browser automation.
 
-## Architecture
+## Main Components
 
 1. **User** – sends a request through Telegram.
 2. **Python Telegram bot** – receives the message and manages the assistant workflow.
@@ -28,10 +28,10 @@ The diagram below shows the main request and tool-execution path explored in thi
 flowchart TD
     U[User] --> TG[Telegram chat]
     TG --> BOT[Python Telegram bot / orchestration]
-    BOT <--> MODEL[LM Studio local API<br/>Qwen 3.5 4B]
-    BOT <--> MCP[Custom FastMCP server<br/>server.py]
+    BOT <--> MODEL[LM Studio local API / Qwen 3.5 4B]
+    BOT <--> MCP[Custom FastMCP server / server.py]
     MCP --> TOOLS[11 custom Python tools]
-    TOOLS --> DATA[Local JSON data, PC information,<br/>web research and browser actions]
+    TOOLS --> DATA[Local JSON data, PC information, web research and browser actions]
     TOOLS --> RESULT[Tool result]
     RESULT --> BOT
     MODEL --> BOT
